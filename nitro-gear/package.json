@@ -1,0 +1,2 @@
+{ "name": "nitro-gear-tools", "private": true, "type": "module",
+  "scripts": { "balance": "node tools/balance.mjs", "test": "node tools/balance.mjs --check" } }

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nitro Gear 3D</title>
+<meta name="claude:search" content="Jogo de corrida 3D low-poly inspirado nos clássicos de 16 bits. Tem modo Sprint contra cinco rivais e modo Arrancada com troca de marchas, três mapas (São Paulo, Tóquio e Itália), seis carros esportivos e nitro que recarrega com o tempo. Joga-se por toque, teclado ou controle.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-s="load">
+<canvas id="c" aria-label="Cena 3D do jogo"></canvas>
+
+<section class="scr" id="s-home">
+  <h1>Nitro<br>Gear <small>3D</small></h1>
+  <div class="modes">
+    <button id="m-sprint"><b>Sprint</b><i>Seis carros, trânsito e curvas até a chegada</i></button>
+    <button id="m-drag"><b>Arrancada</b><i>Um contra um, troque a marcha no verde</i></button>
+  </div>
+  <div class="foot"><button id="b-music" class="line"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/></svg><span id="np">Música</span></button><button id="b-cfg" class="line"><svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M16 4v6M8 14v6"/></svg><span>Ajustes</span></button></div>
+  <p id="homecar"></p>
+</section>
+
+<section class="scr sheet" id="s-maps">
+  <header><button class="back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2 id="maptitle">Sprint</h2></header>
+  <div id="maplist"></div>
+  <div class="row"><div><label>Rivais</label><div class="seg" id="diff"></div></div><div id="distbox" hidden><label>Distância</label><div class="seg" id="dist"></div></div><button class="cta" id="to-garage">Escolher carro</button></div>
+</section>
+
+<section class="scr" id="s-garage">
+  <header><button class="back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Garagem</h2></header>
+  <div id="carlist"></div>
+  <div class="spec"><div id="bars"></div><p><span id="cartip"></span> <small id="caryear"></small></p></div>
+  <div id="cores"></div>
+  <button class="cta" id="b-race">Correr</button>
+</section>
+
+<section class="scr sheet" id="s-music">
+  <header><button class="back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Música</h2></header>
+  <div class="cols">
+    <div id="srcs"><button data-src="ytm"><b>YouTube Music</b><i>Toca no app, em segundo plano</i></button><button data-src="yt"><b>Player no jogo</b><i>Sua playlist num quadro do YouTube</i></button><button data-src="orig"><b>Trilha do jogo</b><i>Nu metal e hip hop originais, sem internet</i></button><button data-src="off"><b>Sem música</b><i>Só o motor</i></button></div>
+    <div class="pane">
+      <p id="munote" role="status"></p>
+      <p id="webnote">O YouTube Music só funciona no app Android. Aqui no navegador toca a trilha do jogo.</p>
+      <div id="plbox"><label for="pl">Link da sua playlist</label><div class="in"><input id="pl" type="url" inputmode="url" placeholder="https://music.youtube.com/playlist?list=…" autocomplete="off"><button id="pl-save">Salvar</button></div><p>Mais fácil: no YouTube Music, abra a playlist, toque em Compartilhar e escolha Nitro Gear.</p><p id="ythelp"></p><div class="in"><button class="cta" id="ytplay">Tocar</button><button class="line" id="ytnext">Próxima</button></div></div>
+      <div id="trbox"><div id="trs"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scr sheet" id="s-config">
+  <header><button class="back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Ajustes</h2></header>
+  <div class="opts">
+    <button role="switch" id="o-autoGas"><b>Aceleração automática</b><i>No Sprint, o carro acelera sozinho</i></button>
+    <button role="switch" id="o-assist"><b>Ajuda nas curvas</b><i>O volante acompanha um pouco a pista</i></button>
+    <button role="switch" id="o-tilt"><b>Virar inclinando o celular</b><i>Troca as setas pelo movimento do aparelho</i></button>
+    <label>Efeitos <input type="range" id="o-sfx" min="0" max="1" step=".05"></label>
+    <label>Música <input type="range" id="o-music" min="0" max="1" step=".05"></label>
+  </div>
+</section>
+
+<section class="scr" id="s-load"><h2>Aquecendo os pneus…</h2></section>
+<section class="scr dim" id="s-pause"><h2>Pausa</h2><div class="list"><button class="cta" id="p-go">Continuar</button><button id="p-again">Reiniciar corrida</button><button id="p-music">Música</button><button id="p-cfg">Ajustes</button><button id="p-quit">Sair para o menu</button></div></section>
+<section class="scr dim" id="s-result"><div class="top"><h2 id="rs-t"></h2><p id="rs-time"></p><p id="rs-rec"></p><div class="list"><button class="cta" id="r-again">Revanche</button><button id="r-car">Trocar carro</button><button id="r-home">Menu</button></div></div><div id="rs-body"></div></section>
+
+<div id="hud" hidden>
+  <div class="tl sp"><b id="h-pos">1º</b><i id="h-n">de 6</i></div>
+  <div class="tc"><b id="h-time">0,000</b><i id="h-left"></i></div>
+  <canvas id="mini" class="sp"></canvas>
+  <div id="strip" class="dr"><s id="dr-foe"></s><s id="dr-me"></s></div>
+  <div id="tree" class="dr" hidden><i></i><i></i><i></i><i></i></div>
+  <div id="warn"><svg viewBox="0 0 60 40"><path d="M4 2l18 18L4 38M22 2l18 18-18 18M40 2l18 18-18 18"/></svg></div>
+  <div id="msg" role="status"></div>
+  <div id="cluster"><canvas id="gauge" class="dr"></canvas><p id="spd" class="sp"><b>0</b> km/h <em>1ª</em></p><div id="nos"><s></s><span>Nitro</span></div></div>
+  <div id="mub"><button id="mu-p" aria-label="Tocar música"><svg viewBox="0 0 24 24"><path class="pl" d="M7 4l13 8-13 8z"/><path class="pa" d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button><button id="mu-n" aria-label="Próxima música"><svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8zM16 4h3v16h-3z"/></svg></button><span id="mu-t"></span></div>
+  <button id="b-pause" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+</div>
+<div id="pad" hidden>
+  <div class="L sp"><button data-k="left" aria-label="Esquerda"><svg viewBox="0 0 24 24"><path d="M16 3L6 12l10 9z"/></svg></button><button data-k="right" aria-label="Direita"><svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9z"/></svg></button></div>
+  <div class="L dr"><button data-k="shift" id="b-shift">Marcha<svg viewBox="0 0 24 24"><path d="M3 16L12 6l9 10z"/></svg></button></div>
+  <div class="Rr"><button data-k="nitro" id="b-nitro">Nitro</button><button data-k="brake" class="sp">Freio</button><button data-k="gas">Acelerar</button></div>
+</div>
+<div id="yt" aria-label="Player do YouTube"></div>
+<div id="turn"><p>Vire o celular para jogar na horizontal</p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

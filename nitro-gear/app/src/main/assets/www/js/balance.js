@@ -1,0 +1,3 @@
+// Gerado por tools/balance.mjs
+export const SPRINT_K = {"sp":{"porsche":1.00904,"ferrari":0.97803,"lambo":0.99062,"bmw":1.02542,"demon":1.01532,"corvette":0.97503},"tk":{"porsche":0.99754,"ferrari":0.98218,"lambo":0.99493,"bmw":1.02504,"demon":1.0204,"corvette":0.98159},"it":{"porsche":0.99655,"ferrari":0.98244,"lambo":0.99485,"bmw":1.01583,"demon":1.02227,"corvette":0.9838}};
+export const DRAG_K = {"402":{"porsche":1.08103,"ferrari":0.98847,"lambo":1.04532,"bmw":1.03949,"demon":0.85913,"corvette":1.04598},"804":{"porsche":1.0633,"ferrari":0.97629,"lambo":1.0149,"bmw":1.05241,"demon":0.91522,"corvette":0.99386}};
